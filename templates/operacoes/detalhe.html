@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}{{ op.id }} — HIA{% endblock %}
+{% block page_title %}Operação {{ op.id }}{% endblock %}
+{% block page_subtitle %}
+<div class="crumb">
+  <a href="{{ url_for('operacoes_lista') }}" class="text-muted">← Operações</a>
+  &nbsp;•&nbsp;
+  <span class="badge badge-{{ op.status }}">{{ op.status | status_label }}</span>
+</div>
+{% endblock %}
+
+{% block topbar_actions %}
+{% if contrato %}
+<a href="{{ url_for('contrato_ia_resultado', contrato_id=contrato.id) }}" class="btn btn-secondary">📄 Ver contrato</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="kpi-grid">
+  <div class="kpi accent">
+    <div class="label">Score</div>
+    <div class="value">{{ op.score or '—' }}<span class="text-muted text-sm">/100</span></div>
+  </div>
+  <div class="kpi">
+    <div class="label">Frete</div>
+    <div class="value">{{ op.financeiro.valor_frete | brl }}</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Valor da carga</div>
+    <div class="value">{{ op.carga.valor_mercadoria | brl }}</div>
+  </div>
+  <div class="kpi warning">
+    <div class="label">Alertas</div>
+    <div class="value">{{ op.alertas or 0 }}</div>
+  </div>
+</div>
+
+<div class="grid-2 mb-4">
+  <div class="card">
+    <h3>Cliente</h3>
+    {% if op._cliente %}
+    <p><strong>{{ op._cliente.nome }}</strong></p>
+    <p class="text-sm text-muted">{{ op._cliente.cnpj }}</p>
+    <p class="text-sm">{{ op._cliente.contato }} • {{ op._cliente.telefone }}</p>
+    <p class="text-sm text-muted">{{ op._cliente.cidade }} - {{ op._cliente.estado }}</p>
+    {% else %}
+    <p class="text-muted">Cliente não cadastrado.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3>Operador</h3>
+    {% if op._operador %}
+    <p><strong>{{ op._operador.nome }}</strong></p>
+    <p class="text-sm text-muted">CNH {{ op._operador.cnh }} • placa {{ op._operador.placa }}</p>
+    <p class="text-sm">{{ op._operador.veiculo }} ({{ op._operador.capacidade_ton }}t)</p>
+    <p class="text-sm">{{ op._operador.telefone }}</p>
+    {% else %}
+    <p class="text-muted">Operador não atribuído.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="grid-3 mb-4">
+  <div class="card">
+    <h3>Carga</h3>
+    <p><strong>Produto:</strong> {{ op.carga.produto }}</p>
+    <p><strong>Quantidade:</strong> {{ op.carga.quantidade }}</p>
+    <p><strong>Valor:</strong> {{ op.carga.valor_mercadoria | brl }}</p>
+  </div>
+  <div class="card">
+    <h3>Rota</h3>
+    <p><strong>Origem:</strong> {{ op.rota.origem_cidade }} - {{ op.rota.origem_estado }}</p>
+    <p><strong>Destino:</strong> {{ op.rota.destino_cidade }} - {{ op.rota.destino_estado }}</p>
+  </div>
+  <div class="card">
+    <h3>Cronograma</h3>
+    <p><strong>Coleta:</strong> {{ op.datas.data_coleta or '—' }}</p>
+    <p><strong>Entrega prevista:</strong> {{ op.datas.data_entrega_prevista or '—' }}</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Financeiro</h3>
+    <p><strong>Valor do frete:</strong> {{ op.financeiro.valor_frete | brl }}</p>
+    <p><strong>Forma de pagamento:</strong> {{ op.financeiro.forma_pagamento or '—' }}</p>
+  </div>
+  <div class="card">
+    <h3>Risco</h3>
+    <p><strong>Possui seguro:</strong>
+      {% if op.risco.tem_seguro %}✅ Sim{% elif op.risco.tem_seguro is false %}❌ Não{% else %}—{% endif %}
+    </p>
+    <p><strong>Responsável por perda:</strong> {{ op.risco.responsavel_por_perda or '—' }}</p>
+  </div>
+</div>
+
+{% endblock %}

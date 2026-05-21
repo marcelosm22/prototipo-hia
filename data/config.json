@@ -1,0 +1,9 @@
+{
+  "empresa_nome": "HIA Logística Ltda.",
+  "empresa_cnpj": "00.000.000/0001-00",
+  "empresa_endereco": "Av. Paulista, 1000, São Paulo - SP",
+  "empresa_telefone": "(11) 0000-0000",
+  "empresa_email": "contato@hia.com.br",
+  "openai_model": "gpt-4o-mini",
+  "openai_key_mascarada": "sk-proj-...EKjg0A"
+}

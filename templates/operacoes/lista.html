@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Operações — HIA{% endblock %}
+{% block page_title %}Operações{% endblock %}
+{% block page_subtitle %}
+<div class="crumb">{{ operacoes|length }} operação(ões) {% if status_filtro %}— filtro: {{ status_filtro | status_label }}{% endif %}</div>
+{% endblock %}
+
+{% block topbar_actions %}
+<a href="{{ url_for('contrato_ia_nova') }}" class="btn btn-primary">⚡ Gerar via IA</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="card mb-4">
+  <div class="flex gap-2" style="flex-wrap: wrap">
+    <a href="{{ url_for('operacoes_lista') }}"
+       class="btn {% if not status_filtro %}btn-primary{% else %}btn-secondary{% endif %}">Todos</a>
+    <a href="{{ url_for('operacoes_lista', status='contratado') }}"
+       class="btn {% if status_filtro == 'contratado' %}btn-primary{% else %}btn-secondary{% endif %}">Contratado</a>
+    <a href="{{ url_for('operacoes_lista', status='em_rota') }}"
+       class="btn {% if status_filtro == 'em_rota' %}btn-primary{% else %}btn-secondary{% endif %}">Em rota</a>
+    <a href="{{ url_for('operacoes_lista', status='entregue') }}"
+       class="btn {% if status_filtro == 'entregue' %}btn-primary{% else %}btn-secondary{% endif %}">Entregue</a>
+    <a href="{{ url_for('operacoes_lista', status='problema') }}"
+       class="btn {% if status_filtro == 'problema' %}btn-primary{% else %}btn-secondary{% endif %}">Problema</a>
+  </div>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Operador</th>
+        <th>Carga</th>
+        <th>Rota</th>
+        <th>Coleta</th>
+        <th>Status</th>
+        <th class="text-right">Frete</th>
+        <th class="text-right">Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in operacoes %}
+      <tr onclick="window.location='{{ url_for('operacoes_detalhe', op_id=o.id) }}'" style="cursor:pointer">
+        <td><strong>{{ o.id }}</strong></td>
+        <td>{{ o._cliente }}</td>
+        <td>{{ o._operador }}</td>
+        <td>{{ o.carga.produto }} <span class="text-muted text-sm">({{ o.carga.quantidade }})</span></td>
+        <td>{{ o.rota.origem_cidade }} → {{ o.rota.destino_cidade }}</td>
+        <td>{{ o.datas.data_coleta }}</td>
+        <td><span class="badge badge-{{ o.status }}">{{ o.status | status_label }}</span></td>
+        <td class="text-right">{{ o.financeiro.valor_frete | brl }}</td>
+        <td class="text-right">
+          {% set s = o.score or 0 %}
+          <span class="score-pill {% if s >= 80 %}score-good{% elif s >= 60 %}score-mid{% else %}score-bad{% endif %}">{{ s }}</span>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="9" class="text-muted">Nenhuma operação encontrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Contrato {{ contrato.id }} — HIA{% endblock %}
+{% block page_title %}Contrato {{ contrato.id }}{% endblock %}
+{% block page_subtitle %}
+<div class="crumb">
+  <a href="{{ url_for('contrato_ia_nova') }}" class="text-muted">← Novo contrato</a>
+  &nbsp;•&nbsp;
+  Gerado em {{ contrato.data_geracao }}
+</div>
+{% endblock %}
+
+{% block topbar_actions %}
+<button onclick="window.print()" class="btn btn-secondary">📥 Imprimir / Salvar PDF</button>
+{% if not contrato.operacao_id %}
+<form method="post" action="{{ url_for('contrato_ia_cadastrar_operacao', contrato_id=contrato.id) }}" style="display:inline">
+  <button type="submit" class="btn btn-primary">✓ Cadastrar como operação</button>
+</form>
+{% else %}
+<a href="{{ url_for('operacoes_detalhe', op_id=contrato.operacao_id) }}" class="btn btn-secondary">📦 Ver operação</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+
+{% set d = contrato.dados %}
+{% set k = contrato.kpis %}
+{% set r = contrato.regras %}
+
+<!-- KPIs no topo -->
+<div class="kpi-grid no-print">
+  <div class="kpi accent">
+    <div class="label">Score da operação</div>
+    <div class="value">{{ k.score_final }}<span class="text-muted text-sm">/100</span></div>
+    <div class="delta">
+      {% if k.classificacao == 'saudavel' %}🟢 Saudável
+      {% elif k.classificacao == 'moderada' %}🟡 Moderada
+      {% else %}🔴 Crítica{% endif %}
+    </div>
+  </div>
+  <div class="kpi">
+    <div class="label">Distância estimada</div>
+    <div class="value">{{ k.distancia_km }} <span class="text-muted text-sm">km</span></div>
+    <div class="delta">{{ k.dias_estimados }} dias estimados</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Custo por km</div>
+    <div class="value">{{ k.custo_por_km | brl }}</div>
+    <div class="delta">frete / distância</div>
+  </div>
+  <div class="kpi {% if k.risco_score >= 4 %}danger{% elif k.risco_score >= 2 %}warning{% else %}success{% endif %}">
+    <div class="label">Score de risco</div>
+    <div class="value">{{ k.risco_score }}<span class="text-muted text-sm">/5</span></div>
+    <div class="delta">{{ k.qtd_alertas }} alertas • {{ k.qtd_pendencias }} pendências</div>
+  </div>
+</div>
+
+<!-- Documento do contrato (estilo papel) -->
+<div class="contrato-doc">
+  <h1>RELATÓRIO OPERACIONAL DE TRANSPORTE</h1>
+  <div class="subtitle">Gerado automaticamente a partir de conversa — HIA</div>
+
+  <p style="background:#F3F4F6; padding:10px 14px; border-radius:6px"><strong>Resumo:</strong> {{ d.contrato.resumo_operacao or '—' }}</p>
+
+  <h2>1. Partes envolvidas</h2>
+  <p><strong>Contratante:</strong> {{ d.partes.contratante or '—' }}</p>
+  <p><strong>Operador (transportador):</strong> {{ d.partes.transportador or '—' }}</p>
+
+  <h2>2. Detalhes da carga</h2>
+  <p><strong>Produto:</strong> {{ d.carga.produto or '—' }}</p>
+  <p><strong>Quantidade:</strong> {{ d.carga.quantidade or '—' }}</p>
+  <p><strong>Valor estimado:</strong> {{ d.carga.valor_mercadoria | brl }}</p>
+  {% if d.carga.observacoes_carga %}<p><strong>Observações:</strong> {{ d.carga.observacoes_carga }}</p>{% endif %}
+
+  <h2>3. Rota logística</h2>
+  <p><strong>Origem:</strong> {{ d.rota.origem_nome or '—' }}</p>
+  <p>{{ d.rota.origem_endereco or '' }} — {{ d.rota.origem_cidade or '' }}/{{ d.rota.origem_estado or '' }}</p>
+  <p style="margin-top:10px"><strong>Destino:</strong> {{ d.rota.destino_nome or '—' }}</p>
+  <p>{{ d.rota.destino_endereco or '' }} — {{ d.rota.destino_cidade or '' }}/{{ d.rota.destino_estado or '' }}</p>
+
+  <h2>4. Cronograma</h2>
+  <p><strong>Data de coleta:</strong> {{ d.datas.data_coleta or '—' }}</p>
+  <p><strong>Entrega prevista:</strong> {{ d.datas.data_entrega_prevista or '—' }}</p>
+  {% if d.datas.prazo_texto %}<p><em>{{ d.datas.prazo_texto }}</em></p>{% endif %}
+
+  <h2>5. Financeiro</h2>
+  <p><strong>Valor do frete:</strong> {{ d.financeiro.valor_frete | brl }}</p>
+  <p><strong>Forma de pagamento:</strong> {{ d.financeiro.forma_pagamento or '—' }}</p>
+
+  <h2>6. Análise de risco</h2>
+  <p><strong>Possui seguro:</strong>
+    {% if d.risco.tem_seguro %}Sim
+    {% elif d.risco.tem_seguro is false %}Não
+    {% else %}Não informado{% endif %}
+  </p>
+  <p><strong>Responsável por perda:</strong> {{ d.risco.responsavel_por_perda or '—' }}</p>
+
+  <h2>7. Cláusulas operacionais</h2>
+  {% if r.clausulas %}
+    <ul>
+      {% for c in r.clausulas %}<li>{{ c }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">Nenhuma cláusula adicional.</p>
+  {% endif %}
+
+  <h2>8. Alertas</h2>
+  {% if r.alertas %}
+    {% for a in r.alertas %}
+    <div class="alert-item"><span class="icon">⚠️</span><div>{{ a }}</div></div>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">Nenhum alerta identificado.</p>
+  {% endif %}
+
+  <h2>9. Pendências</h2>
+  {% if r.pendencias %}
+    {% for p in r.pendencias %}
+    <div class="pend-item"><span class="icon">❌</span><div>{{ p }}</div></div>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">Nenhuma pendência identificada.</p>
+  {% endif %}
+
+  <h2>10. Indicadores operacionais (KPIs)</h2>
+  <p><strong>Distância:</strong> {{ k.distancia_km }} km • <strong>Tempo estimado:</strong> {{ k.tempo_horas }}h ({{ k.dias_estimados }} dias)</p>
+  <p><strong>Custo/km:</strong> {{ k.custo_por_km | brl }} • <strong>Eficiência operacional:</strong> {{ k.eficiencia }}%</p>
+  <p><strong>Score final:</strong> {{ k.score_final }}/100 ({{ k.classificacao }})</p>
+
+  <div style="margin-top:40px; text-align:center; color:#6B7280; font-size:11px">
+    Documento gerado automaticamente por HIA • {{ contrato.data_geracao }}<br>
+    Contrato ID: {{ contrato.id }}
+  </div>
+</div>
+
+<!-- Conversa original (collapsible, não imprime) -->
+<div class="card mt-4 no-print">
+  <details>
+    <summary style="cursor:pointer; font-weight:600">📱 Ver conversa original analisada</summary>
+    <pre style="background:#F3F4F6; padding:14px; border-radius:6px; margin-top:10px; font-size:12px; white-space:pre-wrap">{{ contrato.conversa_original }}</pre>
+  </details>
+</div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}HIA — Gestão Logística{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/hia.png') }}">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar no-print">
+    <div class="sidebar-brand">
+      <img src="{{ url_for('static', filename='images/hia.png') }}" alt="HIA">
+      <div>
+        <div class="tag">Gestão Logística</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+        📊 Dashboard
+      </a>
+      <a href="{{ url_for('operacoes_lista') }}" class="{% if request.endpoint and request.endpoint.startswith('operacoes') %}active{% endif %}">
+        🚚 Operações
+      </a>
+
+      <a href="{{ url_for('contrato_ia_nova') }}" class="featured {% if request.endpoint and request.endpoint.startswith('contrato_ia') %}active{% endif %}">
+        ⚡ Contrato IA
+      </a>
+
+      <a href="{{ url_for('financeiro') }}" class="{% if request.endpoint == 'financeiro' %}active{% endif %}">
+        💰 Financeiro
+      </a>
+
+      <div class="sidebar-section">Cadastros</div>
+      <a href="{{ url_for('operadores_lista') }}" class="{% if request.endpoint and request.endpoint.startswith('operadores') %}active{% endif %}">
+        👤 Operadores
+      </a>
+      <a href="{{ url_for('clientes_lista') }}" class="{% if request.endpoint and request.endpoint.startswith('clientes') %}active{% endif %}">
+        🏢 Clientes
+      </a>
+
+      <div class="sidebar-section">Sistema</div>
+      <a href="{{ url_for('configuracoes') }}" class="{% if request.endpoint == 'configuracoes' %}active{% endif %}">
+        ⚙️ Configurações
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      {% if current_user %}
+      <div class="user">👤 {{ current_user }}</div>
+      {% endif %}
+      <a href="{{ url_for('logout') }}">Sair</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar no-print">
+      <div>
+        <h1>{% block page_title %}{% endblock %}</h1>
+        {% block page_subtitle %}{% endblock %}
+      </div>
+      <div>
+        {% block topbar_actions %}{% endblock %}
+      </div>
+    </header>
+
+    <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, msg in messages %}
+          <div class="flash flash-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+</div>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

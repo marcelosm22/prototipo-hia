@@ -1,0 +1,158 @@
+[
+  {
+    "id": "ctr-001",
+    "operacao_id": "ops-001",
+    "data_geracao": "2026-05-01T10:32:00",
+    "conversa_original": "[Gestor]: Bom dia Carlos, preciso de um caminhão para levar 20 toneladas de soja.\n[Caminhoneiro]: De onde para onde?\n[Gestor]: Coleta na Fazenda Santa Rita, BR-153 km 22, Goiânia - GO.\n[Gestor]: Entrega no Armazém Central, Av. Industrial 500, Campinas - SP.\n[Caminhoneiro]: Consigo buscar dia 05/05/2026 e entregar até 07/05/2026.\n[Gestor]: O valor da carga é uns 80 mil reais.\n[Caminhoneiro]: Faço o frete por 5 mil reais.\n[Gestor]: Pagamento na entrega via Pix.\n[Caminhoneiro]: Não tenho seguro da carga.\n[Gestor]: Fechado, mas se houver perda da carga você fica responsável.",
+    "dados": {
+      "contrato": {
+        "tipo": "transporte rodoviario",
+        "resumo_operacao": "Transporte de 20 toneladas de Soja de Goiânia para Campinas, com frete de R$ 5000."
+      },
+      "partes": {
+        "contratante": "Fazenda Santa Rita",
+        "transportador": "Carlos Silva"
+      },
+      "carga": {
+        "produto": "Soja",
+        "quantidade": "20 toneladas",
+        "valor_mercadoria": 80000,
+        "observacoes_carga": null
+      },
+      "rota": {
+        "origem_nome": "Fazenda Santa Rita",
+        "origem_endereco": "BR-153 km 22",
+        "origem_cidade": "Goiânia",
+        "origem_estado": "GO",
+        "destino_nome": "Armazém Central",
+        "destino_endereco": "Av. Industrial 500",
+        "destino_cidade": "Campinas",
+        "destino_estado": "SP"
+      },
+      "datas": {
+        "data_coleta": "2026-05-05",
+        "data_entrega_prevista": "2026-05-07",
+        "prazo_texto": "Coleta em 05/05/2026, entrega até 07/05/2026"
+      },
+      "financeiro": {
+        "valor_frete": 5000,
+        "forma_pagamento": "Pix na entrega"
+      },
+      "risco": {
+        "tem_seguro": false,
+        "responsavel_por_perda": "Operador (transportador)",
+        "multa_atraso": null
+      },
+      "logistica": {
+        "status": "contratado",
+        "prioridade": null,
+        "pendencias": [],
+        "observacoes_operacionais": []
+      }
+    },
+    "regras": {
+      "clausulas": [
+        "Em caso de perda, avaria, roubo ou extravio da carga, a responsabilidade será atribuída conforme definido entre as partes, considerando o valor declarado da mercadoria de R$ 80.000,00.",
+        "As partes declaram ciência de que não foi informado seguro para a carga. A responsabilidade por perdas, danos ou extravio seguirá o acordo definido na contratação.",
+        "O transportador deverá cumprir o prazo de entrega previsto. Atrasos deverão ser comunicados imediatamente ao contratante."
+      ],
+      "alertas": [
+        "Carga de alto valor. Recomenda-se validação de seguro e responsabilidade.",
+        "Carga sem seguro informado."
+      ],
+      "pendencias": []
+    },
+    "kpis": {
+      "distancia_km": 850,
+      "tempo_horas": 14.2,
+      "dias_estimados": 1.8,
+      "custo_por_km": 5.88,
+      "valor_frete": 5000,
+      "valor_mercadoria": 80000,
+      "risco_score": 4,
+      "eficiencia": 60,
+      "qtd_alertas": 2,
+      "qtd_pendencias": 0,
+      "score_final": 60,
+      "classificacao": "moderada"
+    }
+  },
+  {
+    "id": "ctr-002",
+    "operacao_id": null,
+    "data_geracao": "2026-05-20T22:21:47",
+    "conversa_original": "[Gestor]: Bom dia Carlos, preciso de um caminhão para levar 20 toneladas de soja.\r\n[Caminhoneiro]: De onde para onde?\r\n[Gestor]: Coleta na Fazenda Santa Rita, BR-153 km 22, Goiânia - GO.\r\n[Gestor]: Entrega no Armazém Central, Av. Industrial 500, Campinas - SP.\r\n[Caminhoneiro]: Consigo buscar dia 05/05/2026 e entregar até 07/05/2026.\r\n[Gestor]: O valor da carga é uns 80 mil reais.\r\n[Caminhoneiro]: Faço o frete por 5 mil reais.\r\n[Gestor]: Pagamento na entrega via Pix.\r\n[Caminhoneiro]: Não tenho seguro da carga.\r\n[Gestor]: Fechado, mas se houver perda da carga você fica responsável.",
+    "dados": {
+      "contrato": {
+        "tipo": "transporte rodoviario",
+        "resumo_operacao": "Transporte de 20 de soja de Goiânia para Campinas, com frete de R$ 5000."
+      },
+      "partes": {
+        "contratante": "Gestor",
+        "transportador": "Caminhoneiro"
+      },
+      "carga": {
+        "produto": "soja",
+        "quantidade": 20,
+        "valor_mercadoria": 80000,
+        "observacoes_carga": null
+      },
+      "rota": {
+        "origem_nome": "Fazenda Santa Rita",
+        "origem_endereco": "BR-153 km 22",
+        "origem_cidade": "Goiânia",
+        "origem_estado": "GO",
+        "destino_nome": "Armazém Central",
+        "destino_endereco": "Av. Industrial 500",
+        "destino_cidade": "Campinas",
+        "destino_estado": "SP"
+      },
+      "datas": {
+        "data_coleta": "2026-05-05",
+        "data_entrega_prevista": "2026-05-07",
+        "prazo_texto": null
+      },
+      "financeiro": {
+        "valor_frete": 5000,
+        "forma_pagamento": "Pix"
+      },
+      "risco": {
+        "tem_seguro": false,
+        "responsavel_por_perda": "Caminhoneiro",
+        "multa_atraso": null
+      },
+      "logistica": {
+        "status": "contratado",
+        "prioridade": null,
+        "pendencias": [],
+        "observacoes_operacionais": []
+      }
+    },
+    "regras": {
+      "clausulas": [
+        "Em caso de perda, avaria, roubo ou extravio da carga, a responsabilidade será atribuída conforme definido entre as partes, considerando o valor declarado da mercadoria de R$ 80,000.00.",
+        "As partes declaram ciência de que não foi informado seguro para a carga. A responsabilidade por perdas, danos ou extravio seguirá o acordo definido na contratação.",
+        "O transportador deverá cumprir o prazo de entrega previsto. Atrasos deverão ser comunicados imediatamente ao contratante."
+      ],
+      "alertas": [
+        "Carga de alto valor. Recomenda-se validação de seguro e responsabilidade.",
+        "Carga sem seguro informado."
+      ],
+      "pendencias": []
+    },
+    "kpis": {
+      "distancia_km": 850,
+      "tempo_horas": 14.2,
+      "dias_estimados": 1.8,
+      "custo_por_km": 5.88,
+      "valor_frete": 5000,
+      "valor_mercadoria": 80000,
+      "risco_score": 4,
+      "eficiencia": 60,
+      "qtd_alertas": 2,
+      "qtd_pendencias": 0,
+      "score_final": 60,
+      "classificacao": "moderada"
+    }
+  }
+]

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Novo operador — HIA{% endblock %}
+{% block page_title %}Novo operador{% endblock %}
+{% block page_subtitle %}
+<div class="crumb"><a href="{{ url_for('operadores_lista') }}" class="text-muted">← Operadores</a></div>
+{% endblock %}
+
+{% block content %}
+
+<form method="post" style="max-width: 800px">
+  <div class="card">
+    <h3>Dados pessoais</h3>
+    <div class="form-row">
+      <div class="field">
+        <label>Nome completo *</label>
+        <input type="text" name="nome" value="{{ op.nome or '' }}" required>
+      </div>
+      <div class="field">
+        <label>CPF</label>
+        <input type="text" name="cpf" value="{{ op.cpf or '' }}" placeholder="000.000.000-00">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>CNH</label>
+        <input type="text" name="cnh" value="{{ op.cnh or '' }}">
+      </div>
+      <div class="field">
+        <label>Validade da CNH</label>
+        <input type="date" name="cnh_validade" value="{{ op.cnh_validade or '' }}">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>Telefone</label>
+        <input type="text" name="telefone" value="{{ op.telefone or '' }}" placeholder="(00) 00000-0000">
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" name="email" value="{{ op.email or '' }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-4">
+    <h3>Veículo</h3>
+    <div class="form-row">
+      <div class="field">
+        <label>Placa</label>
+        <input type="text" name="placa" value="{{ op.placa or '' }}" placeholder="ABC-1D23" style="text-transform:uppercase">
+      </div>
+      <div class="field">
+        <label>Modelo</label>
+        <input type="text" name="veiculo" value="{{ op.veiculo or '' }}" placeholder="Ex: Scania R450">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>Capacidade (toneladas)</label>
+        <input type="number" name="capacidade_ton" value="{{ op.capacidade_ton or '' }}" min="0">
+      </div>
+    </div>
+  </div>
+
+  <div class="flex gap-2 mt-4">
+    <a href="{{ url_for('operadores_lista') }}" class="btn btn-secondary">Cancelar</a>
+    <button type="submit" class="btn btn-primary">Cadastrar operador</button>
+  </div>
+</form>
+
+{% endblock %}

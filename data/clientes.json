@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cli-001",
+    "nome": "Fazenda Santa Rita",
+    "cnpj": "12.345.678/0001-90",
+    "contato": "João Mendes",
+    "telefone": "(62) 99876-5432",
+    "email": "contato@fazendasantarita.com.br",
+    "cidade": "Goiânia",
+    "estado": "GO",
+    "endereco": "BR-153 km 22, Zona Rural"
+  },
+  {
+    "id": "cli-002",
+    "nome": "Armazém Central Logística",
+    "cnpj": "98.765.432/0001-10",
+    "contato": "Marina Costa",
+    "telefone": "(19) 98765-4321",
+    "email": "operacoes@armazemcentral.com.br",
+    "cidade": "Campinas",
+    "estado": "SP",
+    "endereco": "Av. Industrial 500, Distrito Industrial"
+  },
+  {
+    "id": "cli-003",
+    "nome": "Cooperativa Verde",
+    "cnpj": "45.678.901/0001-23",
+    "contato": "Ricardo Almeida",
+    "telefone": "(16) 99654-3210",
+    "email": "logistica@coopverde.com.br",
+    "cidade": "Ribeirão Preto",
+    "estado": "SP",
+    "endereco": "Rod. Anhanguera km 305"
+  }
+]

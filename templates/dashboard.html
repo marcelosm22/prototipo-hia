@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — HIA{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}
+<div class="crumb">Visão geral das operações logísticas</div>
+{% endblock %}
+
+{% block topbar_actions %}
+<a href="{{ url_for('contrato_ia_nova') }}" class="btn btn-primary">⚡ Novo contrato com IA</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="kpi-grid">
+  <div class="kpi accent">
+    <div class="label">Operações ativas</div>
+    <div class="value">{{ kpi_ativas }}</div>
+    <div class="delta">contratado + em rota</div>
+  </div>
+  <div class="kpi success">
+    <div class="label">Entregues</div>
+    <div class="value">{{ kpi_entregues }}</div>
+    <div class="delta">no período</div>
+  </div>
+  <div class="kpi danger">
+    <div class="label">Com problema</div>
+    <div class="value">{{ kpi_problemas }}</div>
+    <div class="delta">exigem atenção</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Faturamento (fretes)</div>
+    <div class="value">{{ kpi_faturamento | brl }}</div>
+    <div class="delta">total geral</div>
+  </div>
+  <div class="kpi warning">
+    <div class="label">Alertas</div>
+    <div class="value">{{ kpi_alertas }}</div>
+    <div class="delta">em operações ativas</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Score médio</div>
+    <div class="value">{{ kpi_score }}<span class="text-muted text-sm">/100</span></div>
+    <div class="delta">qualidade das operações</div>
+  </div>
+</div>
+
+<div class="grid-2 mb-4">
+  <div class="card">
+    <div class="flex-between mb-2">
+      <h2>Últimas operações</h2>
+      <a href="{{ url_for('operacoes_lista') }}" class="text-sm text-muted">Ver todas →</a>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Rota</th>
+          <th>Status</th>
+          <th class="text-right">Frete</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in ultimas %}
+        <tr onclick="window.location='{{ url_for('operacoes_detalhe', op_id=o.id) }}'" style="cursor:pointer">
+          <td><strong>{{ o.id }}</strong></td>
+          <td>{{ o._cliente }}</td>
+          <td>{{ o.rota.origem_cidade }} → {{ o.rota.destino_cidade }}</td>
+          <td><span class="badge badge-{{ o.status }}">{{ o.status | status_label }}</span></td>
+          <td class="text-right">{{ o.financeiro.valor_frete | brl }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-muted">Sem operações ainda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Alertas ativos</h2>
+    {% if alertas_lista %}
+      {% for a in alertas_lista %}
+      <a href="{{ url_for('operacoes_detalhe', op_id=a.operacao_id) }}" style="display:block">
+        <div class="alert-item">
+          <span class="icon">⚠️</span>
+          <div>
+            <strong>{{ a.operacao_id }}</strong> — {{ a.cliente }}
+            <div class="text-sm">
+              {{ a.rota }}
+              {% if a.sem_seguro %} • carga sem seguro{% endif %}
+            </div>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    {% else %}
+      <div class="text-muted">Nenhum alerta ativo. ✅</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Frete vs Valor da mercadoria (últimas operações)</h2>
+  <canvas id="chartFinanceiro" height="80"></canvas>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const ctx = document.getElementById('chartFinanceiro').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: {{ chart_labels | tojson }},
+    datasets: [
+      {
+        label: 'Frete (R$)',
+        data: {{ chart_fretes | tojson }},
+        backgroundColor: '#E8862C',
+        borderRadius: 4
+      },
+      {
+        label: 'Valor da carga (R$)',
+        data: {{ chart_mercadorias | tojson }},
+        backgroundColor: '#F5C518',
+        borderRadius: 4
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'top', labels: { font: { size: 12 } } }
+    },
+    scales: {
+      y: { beginAtZero: true, ticks: { callback: v => 'R$ ' + v.toLocaleString('pt-BR') } }
+    }
+  }
+});
+</script>
+{% endblock %}

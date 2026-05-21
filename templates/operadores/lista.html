@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Operadores — HIA{% endblock %}
+{% block page_title %}Operadores{% endblock %}
+{% block page_subtitle %}
+<div class="crumb">{{ operadores|length }} operador(es) cadastrado(s)</div>
+{% endblock %}
+
+{% block topbar_actions %}
+<a href="{{ url_for('operadores_novo') }}" class="btn btn-primary">+ Novo operador</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>CNH (validade)</th>
+        <th>Placa</th>
+        <th>Veículo</th>
+        <th>Contato</th>
+        <th class="text-right">Fretes</th>
+        <th class="text-right">Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for op in operadores %}
+      <tr>
+        <td><strong>{{ op.nome }}</strong></td>
+        <td>{{ op.cpf }}</td>
+        <td>{{ op.cnh }} <span class="text-muted text-sm">({{ op.cnh_validade }})</span></td>
+        <td>{{ op.placa }}</td>
+        <td>{{ op.veiculo }} <span class="text-muted text-sm">({{ op.capacidade_ton }}t)</span></td>
+        <td>{{ op.telefone }}</td>
+        <td class="text-right">{{ op.fretes_realizados }}</td>
+        <td class="text-right">
+          {% set s = op.score or 0 %}
+          <span class="score-pill {% if s >= 80 %}score-good{% elif s >= 60 %}score-mid{% else %}score-bad{% endif %}">{{ s }}</span>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="text-muted">Nenhum operador cadastrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

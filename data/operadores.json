@@ -1,0 +1,72 @@
+[
+  {
+    "id": "op-001",
+    "nome": "Carlos Silva",
+    "cpf": "123.456.789-00",
+    "cnh": "12345678901",
+    "cnh_validade": "2027-08-15",
+    "placa": "ABC-1D23",
+    "telefone": "(11) 99999-1111",
+    "email": "carlos.silva@email.com",
+    "veiculo": "Scania R450",
+    "capacidade_ton": 25,
+    "score": 88,
+    "fretes_realizados": 12
+  },
+  {
+    "id": "op-002",
+    "nome": "Marcos Andrade",
+    "cpf": "234.567.890-11",
+    "cnh": "23456789012",
+    "cnh_validade": "2026-11-30",
+    "placa": "DEF-4E56",
+    "telefone": "(11) 98888-2222",
+    "email": "marcos.andrade@email.com",
+    "veiculo": "Volvo FH 540",
+    "capacidade_ton": 30,
+    "score": 92,
+    "fretes_realizados": 18
+  },
+  {
+    "id": "op-003",
+    "nome": "Pedro Oliveira",
+    "cpf": "345.678.901-22",
+    "cnh": "34567890123",
+    "cnh_validade": "2028-03-10",
+    "placa": "GHI-7F89",
+    "telefone": "(19) 97777-3333",
+    "email": "pedro.oliveira@email.com",
+    "veiculo": "Mercedes Actros 2651",
+    "capacidade_ton": 28,
+    "score": 76,
+    "fretes_realizados": 8
+  },
+  {
+    "id": "op-004",
+    "nome": "João Santos",
+    "cpf": "456.789.012-33",
+    "cnh": "45678901234",
+    "cnh_validade": "2026-06-22",
+    "placa": "JKL-0A12",
+    "telefone": "(62) 96666-4444",
+    "email": "joao.santos@email.com",
+    "veiculo": "Iveco Stralis 600",
+    "capacidade_ton": 22,
+    "score": 81,
+    "fretes_realizados": 15
+  },
+  {
+    "id": "op-005",
+    "nome": "Roberto Lima",
+    "cpf": "567.890.123-44",
+    "cnh": "56789012345",
+    "cnh_validade": "2027-12-05",
+    "placa": "MNO-3B45",
+    "telefone": "(16) 95555-5555",
+    "email": "roberto.lima@email.com",
+    "veiculo": "DAF XF 480",
+    "capacidade_ton": 26,
+    "score": 84,
+    "fretes_realizados": 10
+  }
+]

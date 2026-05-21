@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Contrato IA — HIA{% endblock %}
+{% block page_title %}⚡ Contrato com IA{% endblock %}
+{% block page_subtitle %}
+<div class="crumb">Cole a conversa do WhatsApp e a IA gera o contrato</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="grid-2">
+
+  <form method="post" action="{{ url_for('contrato_ia_processar') }}" onsubmit="document.getElementById('loading').classList.add('show')">
+    <div class="card">
+      <h3>Conversa do WhatsApp</h3>
+      <p class="text-sm text-muted mb-2">
+        Cole abaixo a conversa entre gestor e operador. A IA vai extrair dados de carga, rota, valores e gerar cláusulas automaticamente.
+      </p>
+
+      <div class="field">
+        <textarea name="conversa" id="conversa" rows="14" placeholder="[Gestor]: Bom dia Carlos...&#10;[Caminhoneiro]: De onde para onde?" required></textarea>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="button" class="btn btn-secondary" onclick="carregarExemplo()">📋 Usar exemplo</button>
+        <button type="submit" class="btn btn-primary" style="flex:1; justify-content:center">
+          ⚡ Gerar contrato com IA
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <div class="card">
+    <h3>Como funciona</h3>
+    <ol style="font-size:13px; line-height:1.8; padding-left:18px">
+      <li><strong>Cole a conversa</strong> — ou clique em "usar exemplo".</li>
+      <li><strong>A IA analisa</strong> e extrai: partes, carga, rota, datas, valores, riscos.</li>
+      <li><strong>Regras automáticas</strong> geram cláusulas, alertas (carga sem seguro, alto valor) e pendências.</li>
+      <li><strong>KPIs operacionais</strong> são calculados: distância, custo/km, score de risco.</li>
+      <li><strong>Você revisa</strong> o contrato, baixa em PDF e pode cadastrar como operação no sistema.</li>
+    </ol>
+
+    <div style="background:#FEF3C7; padding:12px; border-radius:8px; margin-top:14px; font-size:12px; color:#92400E">
+      <strong>💡 Por que isso importa?</strong><br>
+      Conversas de WhatsApp não têm valor jurídico forte. Gerar um contrato estruturado a partir da conversa protege gestor e operador em caso de disputa.
+    </div>
+  </div>
+
+</div>
+
+<div id="loading" class="loading-overlay">
+  <div class="spinner"></div>
+  <div class="msg">Analisando conversa com IA...</div>
+  <div class="sub">extraindo dados, aplicando regras e calculando KPIs</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+const EXEMPLO = {{ exemplo | tojson }};
+function carregarExemplo() {
+  document.getElementById('conversa').value = EXEMPLO;
+}
+</script>
+{% endblock %}

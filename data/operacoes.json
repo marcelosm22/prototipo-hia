@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ops-001",
+    "data_criacao": "2026-05-01",
+    "status": "entregue",
+    "cliente_id": "cli-001",
+    "operador_id": "op-001",
+    "carga": {
+      "produto": "Soja",
+      "quantidade": "20 toneladas",
+      "valor_mercadoria": 80000
+    },
+    "rota": {
+      "origem_cidade": "Goiânia",
+      "origem_estado": "GO",
+      "destino_cidade": "Campinas",
+      "destino_estado": "SP"
+    },
+    "datas": {
+      "data_coleta": "2026-05-05",
+      "data_entrega_prevista": "2026-05-07"
+    },
+    "financeiro": {
+      "valor_frete": 5000,
+      "forma_pagamento": "Pix na entrega"
+    },
+    "risco": {
+      "tem_seguro": false,
+      "responsavel_por_perda": "Operador"
+    },
+    "score": 60,
+    "alertas": 2,
+    "pendencias": 0,
+    "contrato_id": "ctr-001"
+  },
+  {
+    "id": "ops-002",
+    "data_criacao": "2026-05-08",
+    "status": "em_rota",
+    "cliente_id": "cli-002",
+    "operador_id": "op-002",
+    "carga": {
+      "produto": "Milho",
+      "quantidade": "28 toneladas",
+      "valor_mercadoria": 65000
+    },
+    "rota": {
+      "origem_cidade": "Ribeirão Preto",
+      "origem_estado": "SP",
+      "destino_cidade": "Campinas",
+      "destino_estado": "SP"
+    },
+    "datas": {
+      "data_coleta": "2026-05-18",
+      "data_entrega_prevista": "2026-05-21"
+    },
+    "financeiro": {
+      "valor_frete": 3200,
+      "forma_pagamento": "Boleto 30 dias"
+    },
+    "risco": {
+      "tem_seguro": true,
+      "responsavel_por_perda": "Seguradora"
+    },
+    "score": 85,
+    "alertas": 0,
+    "pendencias": 0,
+    "contrato_id": null
+  },
+  {
+    "id": "ops-003",
+    "data_criacao": "2026-05-10",
+    "status": "em_rota",
+    "cliente_id": "cli-003",
+    "operador_id": "op-003",
+    "carga": {
+      "produto": "Café em grãos",
+      "quantidade": "15 toneladas",
+      "valor_mercadoria": 180000
+    },
+    "rota": {
+      "origem_cidade": "Ribeirão Preto",
+      "origem_estado": "SP",
+      "destino_cidade": "Santos",
+      "destino_estado": "SP"
+    },
+    "datas": {
+      "data_coleta": "2026-05-19",
+      "data_entrega_prevista": "2026-05-22"
+    },
+    "financeiro": {
+      "valor_frete": 4500,
+      "forma_pagamento": "Pix na entrega"
+    },
+    "risco": {
+      "tem_seguro": true,
+      "responsavel_por_perda": "Seguradora"
+    },
+    "score": 78,
+    "alertas": 1,
+    "pendencias": 0,
+    "contrato_id": null
+  },
+  {
+    "id": "ops-004",
+    "data_criacao": "2026-05-12",
+    "status": "problema",
+    "cliente_id": "cli-001",
+    "operador_id": "op-004",
+    "carga": {
+      "produto": "Fertilizante",
+      "quantidade": "22 toneladas",
+      "valor_mercadoria": 45000
+    },
+    "rota": {
+      "origem_cidade": "Goiânia",
+      "origem_estado": "GO",
+      "destino_cidade": "Uberlândia",
+      "destino_estado": "MG"
+    },
+    "datas": {
+      "data_coleta": "2026-05-15",
+      "data_entrega_prevista": "2026-05-17"
+    },
+    "financeiro": {
+      "valor_frete": 2800,
+      "forma_pagamento": "Pix antecipado"
+    },
+    "risco": {
+      "tem_seguro": false,
+      "responsavel_por_perda": "Operador"
+    },
+    "score": 45,
+    "alertas": 2,
+    "pendencias": 2,
+    "contrato_id": null
+  },
+  {
+    "id": "ops-005",
+    "data_criacao": "2026-05-14",
+    "status": "contratado",
+    "cliente_id": "cli-002",
+    "operador_id": "op-005",
+    "carga": {
+      "produto": "Açúcar refinado",
+      "quantidade": "26 toneladas",
+      "valor_mercadoria": 95000
+    },
+    "rota": {
+      "origem_cidade": "Ribeirão Preto",
+      "origem_estado": "SP",
+      "destino_cidade": "Curitiba",
+      "destino_estado": "PR"
+    },
+    "datas": {
+      "data_coleta": "2026-05-23",
+      "data_entrega_prevista": "2026-05-26"
+    },
+    "financeiro": {
+      "valor_frete": 6800,
+      "forma_pagamento": "50% antecipado + 50% entrega"
+    },
+    "risco": {
+      "tem_seguro": true,
+      "responsavel_por_perda": "Seguradora"
+    },
+    "score": 90,
+    "alertas": 0,
+    "pendencias": 0,
+    "contrato_id": null
+  },
+  {
+    "id": "ops-006",
+    "data_criacao": "2026-05-15",
+    "status": "entregue",
+    "cliente_id": "cli-003",
+    "operador_id": "op-002",
+    "carga": {
+      "produto": "Ração animal",
+      "quantidade": "18 toneladas",
+      "valor_mercadoria": 32000
+    },
+    "rota": {
+      "origem_cidade": "São Paulo",
+      "origem_estado": "SP",
+      "destino_cidade": "Belo Horizonte",
+      "destino_estado": "MG"
+    },
+    "datas": {
+      "data_coleta": "2026-05-16",
+      "data_entrega_prevista": "2026-05-18"
+    },
+    "financeiro": {
+      "valor_frete": 3500,
+      "forma_pagamento": "Boleto 15 dias"
+    },
+    "risco": {
+      "tem_seguro": true,
+      "responsavel_por_perda": "Seguradora"
+    },
+    "score": 88,
+    "alertas": 0,
+    "pendencias": 0,
+    "contrato_id": null
+  },
+  {
+    "id": "ops-007",
+    "data_criacao": "2026-05-17",
+    "status": "contratado",
+    "cliente_id": "cli-001",
+    "operador_id": "op-001",
+    "carga": {
+      "produto": "Soja",
+      "quantidade": "25 toneladas",
+      "valor_mercadoria": 100000
+    },
+    "rota": {
+      "origem_cidade": "Goiânia",
+      "origem_estado": "GO",
+      "destino_cidade": "Santos",
+      "destino_estado": "SP"
+    },
+    "datas": {
+      "data_coleta": "2026-05-25",
+      "data_entrega_prevista": "2026-05-28"
+    },
+    "financeiro": {
+      "valor_frete": 7200,
+      "forma_pagamento": "Pix na entrega"
+    },
+    "risco": {
+      "tem_seguro": false,
+      "responsavel_por_perda": "Operador"
+    },
+    "score": 65,
+    "alertas": 2,
+    "pendencias": 1,
+    "contrato_id": null
+  },
+  {
+    "id": "ops-008",
+    "data_criacao": "2026-05-19",
+    "status": "contratado",
+    "cliente_id": "cli-002",
+    "operador_id": "op-003",
+    "carga": {
+      "produto": "Peças automotivas",
+      "quantidade": "8 toneladas",
+      "valor_mercadoria": 220000
+    },
+    "rota": {
+      "origem_cidade": "São Paulo",
+      "origem_estado": "SP",
+      "destino_cidade": "Curitiba",
+      "destino_estado": "PR"
+    },
+    "datas": {
+      "data_coleta": "2026-05-26",
+      "data_entrega_prevista": "2026-05-27"
+    },
+    "financeiro": {
+      "valor_frete": 4200,
+      "forma_pagamento": "Boleto 30 dias"
+    },
+    "risco": {
+      "tem_seguro": true,
+      "responsavel_por_perda": "Seguradora"
+    },
+    "score": 82,
+    "alertas": 1,
+    "pendencias": 0,
+    "contrato_id": null
+  }
+]

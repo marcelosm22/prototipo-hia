@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Financeiro — HIA{% endblock %}
+{% block page_title %}Financeiro{% endblock %}
+{% block page_subtitle %}
+<div class="crumb">Visão financeira das operações</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="kpi-grid">
+  <div class="kpi success">
+    <div class="label">Faturado (entregues)</div>
+    <div class="value">{{ total_faturado | brl }}</div>
+    <div class="delta">total já realizado</div>
+  </div>
+  <div class="kpi accent">
+    <div class="label">A receber</div>
+    <div class="value">{{ a_receber | brl }}</div>
+    <div class="delta">contratado + em rota</div>
+  </div>
+  <div class="kpi danger">
+    <div class="label">Em risco</div>
+    <div class="value">{{ em_risco | brl }}</div>
+    <div class="delta">operações com problema</div>
+  </div>
+  <div class="kpi">
+    <div class="label">Custo médio por km</div>
+    <div class="value">{{ custo_km_medio | brl }}</div>
+    <div class="delta">média geral</div>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <h2>Receita por cliente</h2>
+  <canvas id="chartClientes" height="80"></canvas>
+</div>
+
+<div class="card">
+  <h2>Operações — detalhamento financeiro</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Operador</th>
+        <th>Rota</th>
+        <th>Forma de pagamento</th>
+        <th>Status</th>
+        <th class="text-right">Custo/km</th>
+        <th class="text-right">Valor</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for l in linhas %}
+      <tr onclick="window.location='{{ url_for('operacoes_detalhe', op_id=l.id) }}'" style="cursor:pointer">
+        <td><strong>{{ l.id }}</strong></td>
+        <td>{{ l.cliente }}</td>
+        <td>{{ l.operador }}</td>
+        <td>{{ l.rota }}</td>
+        <td>{{ l.forma }}</td>
+        <td>
+          {% if l.pagamento == 'Pago' %}
+            <span class="badge badge-entregue">Pago</span>
+          {% elif l.pagamento == 'Em disputa' %}
+            <span class="badge badge-problema">Em disputa</span>
+          {% else %}
+            <span class="badge badge-contratado">A receber</span>
+          {% endif %}
+        </td>
+        <td class="text-right">{{ l.custo_km | brl }}</td>
+        <td class="text-right"><strong>{{ l.valor | brl }}</strong></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" class="text-muted">Sem operações.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const ctx = document.getElementById('chartClientes').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: {{ chart_clientes_labels | tojson }},
+    datasets: [{
+      label: 'Receita acumulada (R$)',
+      data: {{ chart_clientes_valores | tojson }},
+      backgroundColor: '#E8862C',
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, ticks: { callback: v => 'R$ ' + v.toLocaleString('pt-BR') } }
+    }
+  }
+});
+</script>
+{% endblock %}

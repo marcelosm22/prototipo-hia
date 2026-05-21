@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Configurações — HIA{% endblock %}
+{% block page_title %}Configurações{% endblock %}
+{% block page_subtitle %}
+<div class="crumb">Dados da empresa e integrações</div>
+{% endblock %}
+
+{% block content %}
+
+<form method="post" style="max-width: 800px">
+
+  <div class="card">
+    <h3>Dados da empresa</h3>
+    <p class="text-sm text-muted mb-4">Aparecem no rodapé dos contratos gerados.</p>
+
+    <div class="form-row full">
+      <div class="field">
+        <label>Razão social</label>
+        <input type="text" name="empresa_nome" value="{{ config.empresa_nome or '' }}">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>CNPJ</label>
+        <input type="text" name="empresa_cnpj" value="{{ config.empresa_cnpj or '' }}">
+      </div>
+      <div class="field">
+        <label>Telefone</label>
+        <input type="text" name="empresa_telefone" value="{{ config.empresa_telefone or '' }}">
+      </div>
+    </div>
+
+    <div class="form-row full">
+      <div class="field">
+        <label>Endereço</label>
+        <input type="text" name="empresa_endereco" value="{{ config.empresa_endereco or '' }}">
+      </div>
+    </div>
+
+    <div class="form-row full">
+      <div class="field">
+        <label>E-mail de contato</label>
+        <input type="email" name="empresa_email" value="{{ config.empresa_email or '' }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-4">
+    <h3>Integração com IA (OpenAI)</h3>
+    <p class="text-sm text-muted mb-4">A API key fica no arquivo <code>.env</code> da raiz do projeto. Aqui você só ajusta o modelo.</p>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Modelo</label>
+        <select name="openai_model">
+          <option value="gpt-4o-mini" {% if config.openai_model == 'gpt-4o-mini' %}selected{% endif %}>gpt-4o-mini (rápido, barato)</option>
+          <option value="gpt-4o" {% if config.openai_model == 'gpt-4o' %}selected{% endif %}>gpt-4o (mais preciso)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>API key</label>
+        <input type="text" value="{{ config.openai_key_mascarada or '—' }}" disabled style="background:#F3F4F6">
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-4">
+    <h3>Sobre o sistema</h3>
+    <p class="text-sm text-muted">
+      <strong>HIA</strong> — Protótipo de CRM logístico com IA contratual.<br>
+      Versão: 0.1 (protótipo acadêmico) • Inovação e Design Thinking
+    </p>
+  </div>
+
+  <div class="flex gap-2 mt-4">
+    <button type="submit" class="btn btn-primary">Salvar configurações</button>
+  </div>
+</form>
+
+{% endblock %}

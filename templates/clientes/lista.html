@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Clientes — HIA{% endblock %}
+{% block page_title %}Clientes{% endblock %}
+{% block page_subtitle %}
+<div class="crumb">{{ clientes|length }} cliente(s) cadastrado(s)</div>
+{% endblock %}
+
+{% block topbar_actions %}
+<a href="{{ url_for('clientes_novo') }}" class="btn btn-primary">+ Novo cliente</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>CNPJ</th>
+        <th>Contato</th>
+        <th>Telefone</th>
+        <th>E-mail</th>
+        <th>Localização</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in clientes %}
+      <tr>
+        <td><strong>{{ c.nome }}</strong></td>
+        <td>{{ c.cnpj }}</td>
+        <td>{{ c.contato }}</td>
+        <td>{{ c.telefone }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.cidade }} - {{ c.estado }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="text-muted">Nenhum cliente cadastrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

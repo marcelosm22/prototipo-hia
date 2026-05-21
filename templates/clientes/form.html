@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Novo cliente — HIA{% endblock %}
+{% block page_title %}Novo cliente{% endblock %}
+{% block page_subtitle %}
+<div class="crumb"><a href="{{ url_for('clientes_lista') }}" class="text-muted">← Clientes</a></div>
+{% endblock %}
+
+{% block content %}
+
+<form method="post" style="max-width: 800px">
+  <div class="card">
+    <h3>Empresa</h3>
+    <div class="form-row">
+      <div class="field">
+        <label>Razão social *</label>
+        <input type="text" name="nome" value="{{ cli.nome or '' }}" required>
+      </div>
+      <div class="field">
+        <label>CNPJ</label>
+        <input type="text" name="cnpj" value="{{ cli.cnpj or '' }}" placeholder="00.000.000/0000-00">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>Pessoa de contato</label>
+        <input type="text" name="contato" value="{{ cli.contato or '' }}">
+      </div>
+      <div class="field">
+        <label>Telefone</label>
+        <input type="text" name="telefone" value="{{ cli.telefone or '' }}" placeholder="(00) 00000-0000">
+      </div>
+    </div>
+    <div class="form-row full">
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" name="email" value="{{ cli.email or '' }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-4">
+    <h3>Localização</h3>
+    <div class="form-row">
+      <div class="field">
+        <label>Cidade</label>
+        <input type="text" name="cidade" value="{{ cli.cidade or '' }}">
+      </div>
+      <div class="field">
+        <label>Estado (UF)</label>
+        <input type="text" name="estado" value="{{ cli.estado or '' }}" maxlength="2" style="text-transform:uppercase">
+      </div>
+    </div>
+    <div class="form-row full">
+      <div class="field">
+        <label>Endereço</label>
+        <input type="text" name="endereco" value="{{ cli.endereco or '' }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="flex gap-2 mt-4">
+    <a href="{{ url_for('clientes_lista') }}" class="btn btn-secondary">Cancelar</a>
+    <button type="submit" class="btn btn-primary">Cadastrar cliente</button>
+  </div>
+</form>
+
+{% endblock %}
